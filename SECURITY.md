@@ -1,27 +1,13 @@
-# Security Policy
+# Seguridad / Security
 
-## Supported Versions
+## Español
 
-Use this section to tell people about which versions of your project are currently being supported with security updates.
+Si encuentras una vulnerabilidad en SentinelHunter, **no la publiques en un issue**. Repórtala de forma privada desde la pestaña **Security → Report a vulnerability** de este repositorio. Responderemos lo antes posible y coordinaremos contigo la publicación de la corrección.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 3.5.x   | :white_check_mark: |
-| 3.0.x   | :x:                |
-| < 3.0   | :x:                |
+Solo la última versión publicada recibe correcciones de seguridad.
 
-## Reporting a Vulnerability
+## English
 
-SentinelHunter takes the security of our software and our users' trust seriously. If you believe you have found a security vulnerability in SentinelHunter, please report it to us as described below.
+If you find a vulnerability in SentinelHunter, **please don't open a public issue**. Report it privately from this repository's **Security → Report a vulnerability** tab. We'll respond as soon as possible and coordinate the disclosure of the fix with you.
 
-**Please do not report security vulnerabilities through public GitHub issues.**
-
-### How to Report
-
-If you believe you have found a security vulnerability in SentinelHunter, please email us at [security@sentinelhunter.community].
-
-You should receive a response within 24 hours. If for some reason you do not, please follow up via email to ensure we received your original message.
-
-### Responsible Disclosure
-
-We ask that you do not share the vulnerability with others until we have had reasonable time to address it. We will coordinate the disclosure with you.
+Only the latest published release receives security fixes.

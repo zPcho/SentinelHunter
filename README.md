@@ -1,83 +1,101 @@
-# SentinelHunter - Community Security Tool
+<div align="center">
 
-![SentinelHunter](icon.ico) <!-- Reemplazar con URL de imagen real en GitHub -->
+<img src="assets/icon.png" width="120" alt="SentinelHunter">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)](https://www.microsoft.com/windows)
-[![Security](https://img.shields.io/badge/Security-Authenticode%20Check-green)]()
+# SentinelHunter
 
-**Contribución a la comunidad por zPcho**
+**Encuentra keyloggers, troyanos y programas que se esconden en Windows. Gratis y sin conexión a internet.**
 
-SentinelHunter es una herramienta de defensa activa ("Active Defense") diseñada para empoderar a usuarios y analistas de seguridad. Permite la detección heurística y neutralización de keyloggers, spyware y mecanismos de persistencia maliciosos con un enfoque profesional, transparente y libre de falsos positivos gracias a su verificación de firmas digitales.
+[![Última versión](https://img.shields.io/github/v/release/AlejandroMayorca/SentinelHunter?label=versi%C3%B3n&color=4CC9F0&style=for-the-badge)](https://github.com/AlejandroMayorca/SentinelHunter/releases/latest)
+[![Descargas](https://img.shields.io/github/downloads/AlejandroMayorca/SentinelHunter/total?label=descargas&color=0369A1&style=for-the-badge)](https://github.com/AlejandroMayorca/SentinelHunter/releases)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0E131D?style=for-the-badge&logo=windows)
+
+### [⬇️ Descargar para Windows](https://github.com/AlejandroMayorca/SentinelHunter/releases/latest)
+
+Gratis · Sin anuncios · Sin conexión a internet · En español
+
+**Español** · [English](README.en.md)
+
+<img src="docs/screenshots/panel.png" width="860" alt="Panel de SentinelHunter">
+
+</div>
+
+---
+
+## ¿Qué hace?
+
+Un keylogger o un troyano de acceso remoto no se anuncia: se instala en silencio, toma el nombre de un proceso de Windows y se programa para arrancar cada vez que enciendes el PC. **SentinelHunter** revisa tu equipo buscando exactamente esas señales y te muestra, en lenguaje claro, qué encontró, por qué es sospechoso y qué puedes hacer.
+
+No reemplaza a tu antivirus: lo complementa con una segunda opinión enfocada en software espía y persistencia, la parte que más se escapa.
+
+## Qué revisa
+
+| Área | Qué busca |
+|---|---|
+| **Procesos en ejecución** | Programas que se hacen pasar por procesos de Windows (`svchost.exe`, `lsass.exe`…) desde carpetas falsas, ejecutables en carpetas temporales o públicas, nombres de keyloggers y troyanos conocidos, extensiones dobles (`factura.pdf.exe`) y caracteres invisibles. |
+| **Comandos ocultos** | PowerShell, WScript, MSHTA o Rundll32 lanzados con comandos codificados, ventanas ocultas o descargas desde internet. |
+| **Conexiones de red** | Programas conectados a puertos usados por troyanos (Metasploit, DarkComet, njRAT, IRC) o esperando conexiones como puerta trasera. |
+| **Inicio de Windows** | Registro (Run y RunOnce), carpetas de inicio y tareas programadas que no son de Microsoft. |
+| **Firmas digitales** | Verifica la firma de cada archivo sospechoso y descarta automáticamente el software legítimo de empresas reconocidas. Detecta firmas alteradas. |
+
+## Qué puedes hacer con cada hallazgo
+
+- **Detener proceso** — cierra el programa sospechoso y sus procesos hijos.
+- **Poner en cuarentena** — mueve el archivo a una bóveda segura donde no puede ejecutarse.
+- **Quitar del inicio** — elimina la entrada de arranque guardando una copia de seguridad.
+- **Desactivar tarea** — desactiva la tarea programada sin borrarla.
+- **Es de confianza** — si conoces el programa, no volverá a aparecer.
+
+**Todo es reversible.** Desde la sección *Cuarentena* puedes restaurar cualquier archivo, entrada de registro o tarea con un clic.
+
+<div align="center">
+<img src="docs/screenshots/resultados.png" width="420" alt="Resultados del análisis">
+<img src="docs/screenshots/cuarentena.png" width="420" alt="Cuarentena">
+</div>
+
+### Además
+
+- **Reportes** en HTML o JSON para guardar o compartir el resultado de un análisis.
+- **Historial** de todos los análisis realizados.
+- **Editores de confianza** personalizables.
+- **Tema oscuro, claro o automático.**
+
+## Instalación
+
+1. Descarga **`SentinelHunter-Setup-4.0.0.exe`** desde [Releases](https://github.com/AlejandroMayorca/SentinelHunter/releases/latest).
+2. Ábrelo y acepta el permiso de administrador.
+3. Pulsa **Comenzar → Siguiente → Instalar**.
+
+> **¿Windows muestra "Windows protegió tu PC"?**
+> Es normal en programas nuevos de desarrolladores independientes sin firma digital de pago. Haz clic en **Más información → Ejecutar de todas formas**. Puedes comprobar el archivo con el código SHA-256 publicado en cada versión.
+
+### Requisitos
+
+- Windows 10 u 11 de 64 bits
+- Permisos de administrador (necesarios para revisar todos los procesos y el inicio del sistema)
+
+## Preguntas frecuentes
+
+**¿Es un antivirus?**
+No. Es una herramienta de análisis complementaria, enfocada en keyloggers, troyanos de acceso remoto y persistencia. Mantén tu antivirus activado.
+
+**¿Puede marcar programas legítimos?**
+Puede ocurrir con programas sin firma digital que se comportan de forma poco común. Por eso cada hallazgo explica el motivo, nada se borra sin tu confirmación y todo se puede restaurar. Si conoces el programa, márcalo como *de confianza*.
+
+**¿Envía mis datos a algún lado?**
+No. Funciona completamente sin conexión. La configuración, el historial y la cuarentena se guardan solo en tu PC, en `%APPDATA%\SentinelHunter`.
+
+**¿Por qué pide permisos de administrador?**
+Sin ellos Windows no deja ver la ruta de muchos procesos ni modificar el inicio del sistema. Puedes abrirlo sin permisos, pero el análisis será limitado.
+
+## Comentarios y errores
+
+¿Encontraste un problema o un falso positivo? [Abre un reporte aquí](https://github.com/AlejandroMayorca/SentinelHunter/issues/new/choose). Si te resulta útil, deja una ⭐ al repositorio.
 
 ---
 
-## 🚀 Características Principales (v3.5)
+<div align="center">
 
-- **🛡️ Sentinel Process Monitor**: Motor de análisis en tiempo real que identifica procesos ocultos o anómalos.
-- **📡 Network Watchdog**: Vigilancia continua de conexiones salientes a puertos sospechosos (C2 servers).
-- **📝 Registry Shield**: Protección contra malware que intenta iniciarse con Windows.
-- **✅ Verificación Authenticode**: Integración con PowerShell para validar firmas digitales y descartar software legítimo (Microsoft, Acer, Intel, etc.).
-- **⚡ Neutralización Inmediata**: Capacidad para detener amenazas y eliminar archivos maliciosos con un solo clic.
-- **🎨 Interfaz Cyber-Ops**: Diseño moderno (Dark Mode) optimizado para analistas.
+Creado por **zPcho** · © 2024-2026
 
-## 🛠️ Requisitos del Sistema
-
-- **SO**: Windows 10 / 11 (64-bit recomendado)
-- **Permisos**: Requiere privilegios de Administrador para realizar limpiezas profundas.
-
-## 📥 Instalación y Uso
-
-### Opción A: Ejecutable Portable (Recomendado)
-Descarga la última versión desde la sección [Releases](https://github.com/zPcho/SentinelHunter/releases) (Próximamente).
-Solo necesitas el archivo `SentinelHunter_Community.exe`.
-
-### Opción B: Ejecutar desde el Código Fuente
-
-1. **Clonar el repositorio**:
-   ```bash
-   git clone https://github.com/zPcho/SentinelHunter.git
-   cd SentinelHunter
-   ```
-
-2. **Instalar dependencias**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *Nota: Se requiere `pillow` para generar iconos y `pyinstaller` si deseas compilar.*
-
-3. **Iniciar la aplicación**:
-   Ejecuta el script de arranque seguro:
-   - Doble clic en **`Iniciar_Sentinel.bat`**
-
-## 🏗️ Compilación (Build)
-
-Si deseas generar tu propio ejecutable `.exe`:
-
-1. Asegúrate de tener las dependencias instaladas.
-2. Genera el icono:
-   ```bash
-   python create_icon.py
-   ```
-3. Ejecuta el script de construcción:
-   ```bash
-   python build_app.py
-   ```
-   El ejecutable final aparecerá como `SentinelHunter_Community.exe`.
-
-## 🤝 Contribución
-
-Este proyecto es de código abierto. Si encuentras un bug o quieres mejorar la heurística de detección:
-1. Haz un Fork del proyecto.
-2. Crea una rama (`git checkout -b feature/AmazingFeature`).
-3. Haz Commit de tus cambios (`git commit -m 'Add some AmazingFeature'`).
-4. Haz Push a la rama (`git push origin feature/AmazingFeature`).
-5. Abre un Pull Request.
-
-## 📄 Licencia
-
-Distribuido bajo la licencia MIT. Ver `LICENSE` para más información.
-
----
-**"La seguridad es un proceso, no un producto."** - Desarrollado con ❤️ por zPcho.
+</div>
